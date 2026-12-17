@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8">
+<style>
+body{font-family:sans-serif;font-size:13px;padding:14px;width:270px;margin:0;color:#2B2118;background:linear-gradient(180deg,#FAF6EF,#F4EDE1)}
+h3{margin:0 0 6px;font-size:15px}
+p{color:#8A7563;font-size:12px}
+button{width:100%;padding:10px;border:0;border-radius:999px;background:linear-gradient(90deg,#2B2118,#C15F3C);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(193,95,60,.35)}
+</style>
+</head>
+<body>
+<h3>✦ Good Words Helper ✦</h3>
+<p>This lives in the side panel now so it stays open. Sparkly edition.</p>
+<button id="open">✨ Open side panel ✨</button>
+<script>
+document.getElementById("open").onclick = async () => {
+  const [t] = await chrome.tabs.query({active:true,currentWindow:true});
+  try { await chrome.sidePanel.open({windowId: t.windowId}); } catch(e) {}
+  window.close();
+};
+</script>
+</body>
+</html>

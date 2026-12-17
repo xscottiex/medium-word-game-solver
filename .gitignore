@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+shots/
+board-debug.png
+input-debug.png
+done.png
+full.png
+.DS_Store

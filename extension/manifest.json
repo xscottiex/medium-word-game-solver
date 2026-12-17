@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Good Words Helper",
+  "version": "0.2",
+  "description": "Reads your open Medium good-words board, solves it locally, types or taps with a 3s head start.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["https://medium.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Good Words Helper"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://medium.com/games/good-words*"],
+      "js": ["words.js", "solver.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
